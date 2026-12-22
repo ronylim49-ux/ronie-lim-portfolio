@@ -1,0 +1,337 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens                                                      */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Light surfaces */
+  --color-paper: #f2eee6;
+  --color-paper-bright: #faf7f1;
+  --color-paper-deep: #e8e1d4;
+  --color-ink: #151714;
+  --color-muted: #5c6057;
+  --color-muted-soft: #85887e;
+  --color-line: #d6cfc0;
+  --color-line-strong: #bdb5a4;
+
+  /* Dark surfaces */
+  --color-ink-soft: #1b201a;
+  --color-ink-raised: #232921;
+  --color-cream: #f3efe6;
+  --color-sage: #9aa394;
+  --color-line-dark: #333a31;
+
+  /* Accent */
+  --color-accent: #d64a20;
+  --color-accent-deep: #b23a16;
+  --color-accent-bright: #ff6b3d;
+  --color-signal: #3f8f5f;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 46s linear infinite;
+  --animate-marquee-slow: marquee 64s linear infinite;
+  --animate-breathe: breathe 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  --animate-spin-slow: spin 26s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @keyframes breathe {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-signal) 45%, transparent);
+    }
+    55% {
+      box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-signal) 0%, transparent);
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scrollbar-color: #c3bbab var(--color-paper);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01" on, "cv11" on;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #fff9f2;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .tone-dark :focus-visible {
+    outline-color: var(--color-accent-bright);
+  }
+
+  button,
+  [role="button"],
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img {
+    user-select: none;
+  }
+
+  @media (pointer: fine) {
+    ::-webkit-scrollbar {
+      width: 11px;
+      height: 11px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--color-paper);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c3bbab;
+      border: 3px solid var(--color-paper);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a39b8a;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Lenis (smooth scroll)                                              */
+/* ------------------------------------------------------------------ */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Utilities & signature details                                      */
+/* ------------------------------------------------------------------ */
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-ink) 22%, transparent);
+}
+
+/* Soft grainy paper texture laid over everything */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain-overlay {
+    display: none;
+  }
+}
+
+/* Hand-drawn style underline that draws in on hover */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 0.5s var(--ease-out-expo);
+}
+
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-size: 100% 1px;
+}
+
+.link-underline-static {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  transition: background-size 0.5s var(--ease-out-expo);
+}
+
+.link-underline-static:hover,
+.link-underline-static:focus-visible {
+  background-size: 0% 1px;
+}
+
+/* Dotted drafting grid used on light hero / contact surfaces */
+.drafting-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-ink) 4.5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-ink) 4.5%, transparent) 1px, transparent 1px);
+  background-size: 88px 88px;
+}
+
+/* Marquee row pauses on hover and never moves for reduced-motion users */
+.marquee-track {
+  animation: var(--animate-marquee);
+}
+
+.marquee-slow {
+  animation: var(--animate-marquee-slow);
+}
+
+.group\/marquee:hover .marquee-track,
+.group\/marquee:hover .marquee-slow {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marquee-slow {
+    animation: none !important;
+  }
+}
+
+/* Custom underline-style form fields on the dark contact surface */
+.field-input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-cream) 20%, transparent);
+  background: transparent;
+  padding: 0.65rem 0 0.8rem;
+  color: var(--color-cream);
+  font-size: 1rem;
+  line-height: 1.5;
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.field-input::placeholder {
+  color: color-mix(in srgb, var(--color-cream) 38%, transparent);
+}
+
+.field-input:hover {
+  border-bottom-color: color-mix(in srgb, var(--color-cream) 40%, transparent);
+}
+
+.field-input:focus {
+  outline: none;
+  border-bottom-color: var(--color-accent-bright);
+}
+
+.field-input:user-invalid {
+  border-bottom-color: #ff8f6b;
+}
+
+.field-input:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-cream);
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Hide scrollbar on horizontal snap rows while keeping scrollability */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Paper texture for light project previews */
+.paper-card {
+  background-color: var(--color-paper-bright);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-ink) 6%, transparent);
+}
+
+/* Frame crop marks */
+.crop-mark {
+  position: relative;
+}
+.crop-mark::before,
+.crop-mark::after {
+  content: "";
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  border-color: var(--color-line-strong);
+}
+.crop-mark::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+.crop-mark::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+
+/* Printed-photo frame for the portrait */
+.portrait-print {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 24px 60px -28px rgba(21, 23, 20, 0.45),
+    0 2px 6px rgba(21, 23, 20, 0.08);
+}

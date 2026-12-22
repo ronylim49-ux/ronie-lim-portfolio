@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ronie James T. Lim — Web Developer &amp; BSIT Student</title>
+    <meta
+      name="description"
+      content="Plain HTML resume of Ronie James T. Lim — web developer and BS Information Technology student in Taguig City, Philippines."
+    />
+    <style>
+      /* Plain CSS — edit colors, spacing and fonts right here. */
+      :root {
+        --paper: #f2eee6;
+        --card: #faf8f3;
+        --ink: #151714;
+        --muted: #5c6056;
+        --line: #d8d1c2;
+        --accent: #d64a20;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 16px/1.65 "Segoe UI", Arial, sans-serif;
+      }
+
+      .page {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 48px 28px 72px;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      a:hover {
+        text-decoration: none;
+      }
+
+      .mono {
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        margin: 0;
+      }
+
+      h1 {
+        font-size: clamp(42px, 7vw, 76px);
+        line-height: 0.98;
+      }
+
+      h1 em {
+        color: var(--accent);
+      }
+
+      h2 {
+        font-size: 32px;
+        margin-bottom: 6px;
+      }
+
+      h3 {
+        font-size: 23px;
+        line-height: 1.2;
+      }
+
+      /* Header */
+      header {
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+
+      .tagline {
+        margin: 12px 0 0;
+        font-size: 17px;
+        color: var(--muted);
+      }
+
+      .contact-line {
+        text-align: right;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 12px;
+        line-height: 1.9;
+        color: var(--muted);
+      }
+
+      .contact-line p {
+        margin: 0;
+      }
+
+      .buttons {
+        margin-top: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: flex-end;
+      }
+
+      .button {
+        display: inline-block;
+        padding: 8px 14px;
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: var(--paper);
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+
+      .button.secondary {
+        background: transparent;
+        color: var(--ink);
+      }
+
+      .button:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+
+      /* Sections */
+      section {
+        margin-top: 54px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+      }
+
+      .section-head {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+      }
+
+      .section-head span {
+        color: var(--accent);
+      }
+
+      p {
+        margin: 0 0 14px;
+      }
+
+      .intro {
+        font-size: 18px;
+        line-height: 1.6;
+        margin-top: 16px;
+      }
+
+      /* About */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 230px;
+        gap: 36px;
+        align-items: start;
+        margin-top: 24px;
+      }
+
+      .portrait {
+        width: 100%;
+        display: block;
+        border: 1px solid var(--line);
+        background: var(--card);
+        padding: 8px;
+      }
+
+      .portrait figcaption {
+        margin-top: 8px;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .facts {
+        margin: 24px 0 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--line);
+      }
+
+      .facts li {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 14px;
+        padding: 9px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+
+      .facts strong {
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 400;
+      }
+
+      .principles {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 28px;
+      }
+
+      .principles h3 {
+        font-size: 18px;
+        margin-bottom: 6px;
+      }
+
+      .principles p {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      /* Projects */
+      .project {
+        margin-top: 34px;
+        padding-bottom: 30px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .project:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .project-top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+      }
+
+      .project-top .mono {
+        color: var(--muted);
+      }
+
+      .project .tagline {
+        font-size: 14px;
+        font-style: italic;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+
+      .project img {
+        display: block;
+        width: 100%;
+        max-width: 780px;
+        margin: 18px 0 0;
+        border: 1px solid var(--ink);
+        background: var(--card);
+        padding: 6px;
+      }
+
+      .project-body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        margin-top: 18px;
+      }
+
+      .project p {
+        font-size: 15px;
+      }
+
+      .project ul {
+        margin: 0;
+        padding-left: 20px;
+        font-size: 14px;
+      }
+
+      .project li {
+        margin-bottom: 7px;
+      }
+
+      .stack {
+        margin-top: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .stack span {
+        border: 1px solid var(--line);
+        background: var(--card);
+        padding: 3px 9px;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .note {
+        margin-top: 12px;
+        font-size: 13px;
+        font-style: italic;
+        color: var(--muted);
+      }
+
+      /* Toolkit */
+      .toolkit-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 26px;
+        margin-top: 24px;
+      }
+
+      .toolkit-grid h3 {
+        font-size: 20px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--ink);
+      }
+
+      .skill {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .skill strong {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 18px;
+        font-weight: 400;
+      }
+
+      .level {
+        margin-left: 6px;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .skill p {
+        margin: 4px 0 0;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+
+      .lists {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+      }
+
+      .lists p {
+        font-size: 14px;
+        margin: 6px 0;
+      }
+
+      /* Journey */
+      .entry {
+        padding: 18px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .entry:last-child {
+        border-bottom: 0;
+      }
+
+      .entry .mono {
+        color: var(--accent);
+      }
+
+      .entry h3 {
+        margin: 4px 0;
+      }
+
+      .entry .org {
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+
+      .entry p:last-child {
+        font-size: 14.5px;
+        margin-bottom: 0;
+      }
+
+      footer {
+        margin-top: 54px;
+        padding-top: 18px;
+        border-top: 2px solid var(--ink);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      @media (max-width: 760px) {
+        .page {
+          padding: 28px 18px 48px;
+        }
+
+        .contact-line,
+        .buttons {
+          text-align: left;
+          justify-content: flex-start;
+        }
+
+        .about-grid,
+        .project-body,
+        .toolkit-grid,
+        .principles,
+        .lists {
+          grid-template-columns: 1fr;
+        }
+
+        .facts li {
+          grid-template-columns: 90px 1fr;
+        }
+      }
+
+      @media print {
+        body {
+          background: #fff;
+        }
+
+        .buttons {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <!-- ========================= HEADER / EDIT YOUR DETAILS HERE ========================= -->
+      <header>
+        <div>
+          <p class="mono">Curriculum Vitae — 2026</p>
+          <h1>Ronie James <em>T. Lim</em></h1>
+          <p class="tagline">Web Developer &amp; BS Information Technology Student</p>
+          <p class="tagline">Open to OJT, internships &amp; freelance web work</p>
+        </div>
+        <div>
+          <div class="contact-line">
+            <p>Taguig City, Metro Manila, PH</p>
+            <p><a href="mailto:lim374288@gmail.com">lim374288@gmail.com</a></p>
+          </div>
+          <div class="buttons">
+            <a class="button" href="public/Ronie_Lim_Resume.pdf" download>Download PDF CV</a>
+            <a class="button secondary" href="dist/index.html">Interactive version</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- ========================= 01 ABOUT ========================= -->
+      <section id="about">
+        <div class="section-head">
+          <span class="mono">01</span>
+          <h2>About</h2>
+        </div>
+        <p class="intro">
+          I design and build responsive websites and practical small systems — from a coffee shop
+          storefront with a working cart to a 15-tool productivity hub.
+        </p>
+
+        <div class="about-grid">
+          <div>
+            <p>
+              I'm Ronie James T. Lim, an Information Technology student at The Fisher Valley College
+              in Taguig. I build for the web with HTML, CSS and JavaScript, and I'm learning to pair
+              that with VB.NET and SQL Server through systems projects.
+            </p>
+            <p>
+              I started in the TVL track in senior high school, where I learned how much care goes
+              into a good experience on the customer's side. When I moved into IT, that habit found a
+              better outlet: interfaces. I like taking a real need — a café's menu and checkout, a
+              teacher's attendance sheet, a library's borrowing flow — and turning it into something
+              clear, quick and pleasant to use.
+            </p>
+
+            <ul class="facts">
+              <li><strong>Based in</strong><span>Taguig City, Metro Manila</span></li>
+              <li><strong>Studying</strong><span>BS Information Technology, The Fisher Valley College</span></li>
+              <li><strong>Focus</strong><span>Front-end development, responsive UI and small business systems</span></li>
+              <li><strong>Currently</strong><span>Deepening JavaScript and SQL while building new work</span></li>
+            </ul>
+          </div>
+          <figure style="margin: 0">
+            <img class="portrait" src="public/images/portrait.webp" alt="Portrait of Ronie James T. Lim" />
+            <figcaption>Fig. 01 — Ronie Lim, 2026</figcaption>
+          </figure>
+        </div>
+
+        <div class="principles">
+          <div>
+            <h3>Clarity before decoration</h3>
+            <p>If someone has to guess where to click or what a screen means, the design isn't finished yet.</p>
+          </div>
+          <div>
+            <h3>Details are the design</h3>
+            <p>Spacing, type, loading, empty states — the small things are what make a page feel complete.</p>
+          </div>
+          <div>
+            <h3>Ship, then sharpen</h3>
+            <p>A working draft teaches more than a perfect plan. I build early, test on real screens and keep refining.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================= 02 WORK ========================= -->
+      <section id="work">
+        <div class="section-head">
+          <span class="mono">02</span>
+          <h2>Selected Work</h2>
+        </div>
+
+        <!-- Project 01 -->
+        <article class="project">
+          <div class="project-top">
+            <h3>Brewmance</h3>
+            <span class="mono">01 · Web · E-commerce · 2026 · Completed</span>
+          </div>
+          <p class="tagline">Coffee shop storefront &amp; ordering flow</p>
+          <img src="public/images/work/brewmance.webp" alt="Brewmance home page with a full-bleed café interior and welcome headline" />
+          <div class="project-body">
+            <div>
+              <p>
+                A full storefront for a local coffee shop — an animated landing page, filterable menu,
+                persistent cart and a checkout flow that feels like the café itself.
+              </p>
+              <p>
+                <strong>Context:</strong> Brewmance is a café brand that needed more than a social
+                page. The goal was a proper home on the web where regulars could browse the menu,
+                build an order and check out without friction — while the visual identity stayed warm
+                and inviting.
+              </p>
+              <div class="stack">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>LocalStorage</span>
+              </div>
+            </div>
+            <div>
+              <ul>
+                <li>Catalogue-style menu: search, category tabs, product detail panels and stock states across 23 items.</li>
+                <li>A persistent cart saved to localStorage, with three voucher rules and Cash on Pickup, GCash or Card as payment options.</li>
+                <li>One visual language across ten pages — warm neutrals, serif display type, soft imagery and a dark theme.</li>
+                <li>Feedback at every step: toasts, order summaries and empty states.</li>
+              </ul>
+              <p class="note">Order, account and checkout states run entirely in the browser — no live payment gateway is connected.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 02 -->
+        <article class="project">
+          <div class="project-top">
+            <h3>BrainPlay Hub</h3>
+            <span class="mono">02 · Web app · Productivity · 2025 – 2026 · Completed</span>
+          </div>
+          <p class="tagline">Fifteen small tools, one shared workspace</p>
+          <img src="public/images/work/brainplay.webp" alt="BrainPlay Hub application directory showing cards for 15 tools" />
+          <div class="project-body">
+            <div>
+              <p>
+                A single directory for 15 everyday tools — clock, calendar, calculator, attendance and
+                more — built on one shared runtime so every app feels like part of the same product.
+              </p>
+              <p>
+                <strong>Built:</strong> Digital Clock, Calendar, Calculator, To-Do List, Attendance
+                Monitor, Grade Calculator, Password Generator, Quiz Application, Number Converter,
+                Simple Voting, Morse Translator, Spin the Wheel, Tournament Bracket, Set Operations
+                and a Logic Gate Lab.
+              </p>
+              <div class="stack">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>LocalStorage</span>
+              </div>
+            </div>
+            <div>
+              <ul>
+                <li>One shared runtime: each tool plugs into a common shell, so layout, navigation and data handling stay consistent.</li>
+                <li>Local-first state: tasks, votes, attendance records, quiz progress and preferences persist in the browser.</li>
+                <li>Built-in reference: every app has its own entry page, source page and a short printable write-up.</li>
+                <li>A directory that stays readable as the set grows — numbered, colour-coded and easy to scan.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 03 -->
+        <article class="project">
+          <div class="project-top">
+            <h3>Green Hell Field Journal</h3>
+            <span class="mono">03 · Web · Editorial · 2026 · Completed</span>
+          </div>
+          <p class="tagline">An interactive survival companion for the Amazon</p>
+          <img src="public/images/work/greenhell.webp" alt="Green Hell Field Journal hero with a dark green background, taped polaroid photos and a survival note" />
+          <div class="project-body">
+            <div>
+              <p>
+                A content-heavy field guide for the game Green Hell, laid out like a survivor's
+                notebook — 58 recipes, camp blueprints, checklists and a crafting calculator.
+              </p>
+              <p>
+                <strong>Context:</strong> Most game guides work like an encyclopedia: complete, but
+                tiring to read. Here the same survival knowledge is turned into something that feels
+                like a field notebook a player would actually carry into the Amazon.
+              </p>
+              <div class="stack">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>LocalStorage</span>
+              </div>
+            </div>
+            <div>
+              <ul>
+                <li>Notebook art direction: ruled paper, taped polaroids, hand-drawn plates, stamps and three typefaces working as one system.</li>
+                <li>An interactive first-day checklist with progress saved in localStorage, plus a material calculator.</li>
+                <li>A dense content architecture — 58 recipes, 10 blueprints, 10 ailments and 19 field plates — kept scannable with numbered sections.</li>
+                <li>Considered long-read rhythm: hero moments, notes and plates alternate so the page never feels like a wall of tables.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 04 -->
+        <article class="project">
+          <div class="project-top">
+            <h3>AttendEase</h3>
+            <span class="mono">04 · Web app · Dashboard · 2026 · Completed</span>
+          </div>
+          <p class="tagline">Attendance monitoring for schools</p>
+          <img src="public/images/work/attendance.webp" alt="AttendEase dashboard with attendance metrics, a weekly bar chart and a donut summary" />
+          <div class="project-body">
+            <div>
+              <p>
+                A calm attendance workspace for teachers — one-tap roll call, automatic rates, a
+                weekly overview and alerts for students who need a follow-up.
+              </p>
+              <p>
+                <strong>Built:</strong> A complete client-side app with five connected views: a
+                dashboard, student roster, daily attendance, records and reports. Sample students come
+                seeded so the whole workflow can be tested end to end.
+              </p>
+              <div class="stack">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>LocalStorage</span>
+              </div>
+            </div>
+            <div>
+              <ul>
+                <li>One-tap statuses — Present, Absent, Late or Excused — saved automatically per student, per date.</li>
+                <li>A dashboard with live attendance rate, weekly bar chart, donut summary and a list of students who need attention.</li>
+                <li>Roster management for adding, editing and removing students, plus records and reports that export to CSV.</li>
+                <li>Everything persists in localStorage, so a refresh never loses the day's work.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 05 -->
+        <article class="project">
+          <div class="project-top">
+            <h3>TFVC LibCore</h3>
+            <span class="mono">05 · Systems · Concept · 2025 – 2026 · In development</span>
+          </div>
+          <p class="tagline">Library management system — system design</p>
+          <div class="project-body" style="margin-top: 18px">
+            <div>
+              <p>
+                A library management concept for The Fisher Valley College — catalogue, members,
+                borrowing, returns, fines and reservations, designed around VB.NET, Windows Forms and
+                SQL Server.
+              </p>
+              <p>
+                <strong>Context:</strong> School libraries often run on spreadsheets and logbooks,
+                where one missing entry can mean a lost book or an unfair fine. LibCore is a concept
+                for bringing the whole circulation desk into one Windows application.
+              </p>
+              <div class="stack">
+                <span>VB.NET</span><span>Windows Forms</span><span>SQL Server</span><span>SSMS</span>
+              </div>
+            </div>
+            <div>
+              <ul>
+                <li>Catalogue — books, copies, authors and categories, with availability visible at a glance.</li>
+                <li>Members — student and faculty records with borrowing limits and history.</li>
+                <li>Circulation — borrow, return and renew, with due dates tracked per copy.</li>
+                <li>Fines &amp; reservations — late fees derived from return dates, and a queue for titles that are already out.</li>
+                <li>Relational data — normalized tables for books, copies, members, loans, fines and reservations.</li>
+              </ul>
+              <p class="note">This one is a system design and in-progress build — no screenshot yet.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ========================= 03 TOOLKIT ========================= -->
+      <section id="toolkit">
+        <div class="section-head">
+          <span class="mono">03</span>
+          <h2>Technical Skills</h2>
+        </div>
+
+        <div class="toolkit-grid">
+          <div>
+            <h3>A · Front-end</h3>
+            <div class="skill"><strong>HTML</strong><span class="level">Core</span><p>Semantic structure, forms and content that reads cleanly for both people and browsers.</p></div>
+            <div class="skill"><strong>CSS</strong><span class="level">Core</span><p>Responsive layouts with Grid and Flexbox, custom properties, transitions and small design systems.</p></div>
+            <div class="skill"><strong>JavaScript</strong><span class="level">Core</span><p>DOM, events, client-side state and localStorage — carts, filters, tabs, calculators and small apps.</p></div>
+            <div class="skill"><strong>Responsive layouts</strong><span class="level">Core</span><p>Mobile-first thinking, fluid type and layouts that hold together from a phone to a wide desktop.</p></div>
+            <div class="skill"><strong>UI design &amp; prototyping</strong><span class="level">Working</span><p>Wireframes, type and colour choices, and quick prototypes before writing the interface.</p></div>
+          </div>
+          <div>
+            <h3>B · Programming &amp; data</h3>
+            <div class="skill"><strong>VB.NET</strong><span class="level">Working</span><p>Windows Forms interfaces and event-driven logic for desktop systems. Used in TFVC LibCore.</p></div>
+            <div class="skill"><strong>SQL Server</strong><span class="level">Working</span><p>Relational tables, keys, relationships and queries using SQL Server Management Studio. Used in TFVC LibCore.</p></div>
+            <div class="skill"><strong>MySQL</strong><span class="level">Familiar</span><p>Basic database setup, tables and queries — still building depth here. Used in coursework.</p></div>
+          </div>
+          <div>
+            <h3>C · Tools &amp; practice</h3>
+            <div class="skill"><strong>Git &amp; GitHub</strong><span class="level">Working</span><p>Commits, branches and a tidy history so projects stay easy to follow.</p></div>
+            <div class="skill"><strong>VS Code</strong><span class="level">Core</span><p>Daily editor for HTML, CSS, JavaScript and quick experiments.</p></div>
+            <div class="skill"><strong>Visual Studio &amp; SSMS</strong><span class="level">Working</span><p>Building VB.NET forms and managing SQL Server databases.</p></div>
+            <div class="skill"><strong>Documentation</strong><span class="level">Working</span><p>Short reports and source notes so a project can be picked up by someone else.</p></div>
+          </div>
+        </div>
+
+        <div class="lists">
+          <div>
+            <p class="mono">Tools</p>
+            <p>VS Code · Visual Studio · SQL Server Management Studio · Git · GitHub</p>
+          </div>
+          <div>
+            <p class="mono">Strengths</p>
+            <p>Creative thinking · Adaptability · Problem-solving · Team collaboration · Time management · Attention to detail</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================= 04 JOURNEY ========================= -->
+      <section id="journey">
+        <div class="section-head">
+          <span class="mono">04</span>
+          <h2>Journey</h2>
+        </div>
+
+        <div class="entry">
+          <span class="mono">Present · Degree</span>
+          <h3>BS Information Technology</h3>
+          <p class="org">The Fisher Valley College — Taguig City</p>
+          <p>Building foundations in programming, databases and systems analysis — and applying them right away through TFVC LibCore and new web projects.</p>
+        </div>
+        <div class="entry">
+          <span class="mono">2026 · Practice</span>
+          <h3>From single pages to full products</h3>
+          <p class="org">Self-directed projects</p>
+          <p>Moved from one-off pages to complete interfaces: Brewmance, a storefront with cart and checkout, and the Green Hell Field Journal, a dense interactive guide.</p>
+        </div>
+        <div class="entry">
+          <span class="mono">2025 – 2026 · Practice</span>
+          <h3>BrainPlay Hub</h3>
+          <p class="org">Personal project</p>
+          <p>Brought fifteen small JavaScript tools into one consistent hub, with a shared runtime and documentation for every app.</p>
+        </div>
+        <div class="entry">
+          <span class="mono">Senior High School · School</span>
+          <h3>TVL — Home Economics</h3>
+          <p class="org">Monlimar Development Academy — Taguig City</p>
+          <p>Completed the TVL track with Food and Beverage Services (NC II) units and a general average of 93. This is where I learned how much detail goes into a good experience for other people.</p>
+        </div>
+      </section>
+
+      <!-- ========================= 05 CONTACT & EXTRAS ========================= -->
+      <section id="contact">
+        <div class="section-head">
+          <span class="mono">05</span>
+          <h2>Contact</h2>
+        </div>
+        <p class="intro">
+          Open to OJT, internships &amp; freelance web work. Reach me at
+          <a href="mailto:lim374288@gmail.com">lim374288@gmail.com</a>.
+        </p>
+        <div class="lists">
+          <div>
+            <p class="mono">Additional</p>
+            <p><strong>Languages</strong> — Filipino, English</p>
+            <p><strong>Currently learning</strong> — Deeper JavaScript, SQL and database design</p>
+            <p><strong>Interests</strong> — UI design, editorial layouts, systems thinking</p>
+          </div>
+          <div>
+            <p class="mono">Also available</p>
+            <p><a href="public/Ronie_Lim_Resume.pdf" download>Download the one-page PDF CV</a></p>
+            <p><a href="dist/index.html">Open the interactive portfolio version</a></p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span class="mono">Ronie James T. Lim — Resume / 2026</span>
+        <span class="mono">Plain HTML &amp; CSS · No JavaScript required</span>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ronie James T. Lim — Curriculum Vitae</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #f6f3ec;
+      }
+
+      body {
+        font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+        color: #1b1e19;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-size: 9pt;
+        line-height: 1.45;
+      }
+
+      .page {
+        width: 210mm;
+        height: 297mm;
+        padding: 11.5mm 13mm 9mm;
+        background: #f6f3ec;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Header */
+      .top-label {
+        display: flex;
+        align-items: center;
+        gap: 2mm;
+        font-family: Consolas, "Cascadia Mono", monospace;
+        font-size: 6.6pt;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #6c6e63;
+      }
+
+      .top-label .dot {
+        width: 2.2mm;
+        height: 2.2mm;
+        background: #c9491d;
+        display: inline-block;
+      }
+
+      .top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 8mm;
+        margin-top: 3mm;
+        padding-bottom: 3.8mm;
+        border-bottom: 1.4pt solid #1b1e19;
+      }
+
+      h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 400;
+        font-size: 31pt;
+        line-height: 0.95;
+        letter-spacing: -0.025em;
+        margin: 0;
+        white-space: nowrap;
+      }
+
+      h1 em {
+        font-style: italic;
+        color: #c9491d;
+      }
+
+      .role {
+        margin: 2.3mm 0 0;
+        font-size: 9.2pt;
+        letter-spacing: 0.005em;
+        color: #474a41;
+      }
+
+      .contact {
+        text-align: right;
+        font-family: Consolas, "Cascadia Mono", monospace;
+        font-size: 7.4pt;
+        line-height: 1.62;
+        color: #3c3f36;
+        padding-bottom: 0.4mm;
+      }
+
+      .contact p {
+        margin: 0;
+      }
+
+      .contact a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .summary {
+        margin: 4.2mm 0 0;
+        font-size: 9.5pt;
+        line-height: 1.5;
+        color: #2e3129;
+      }
+
+      /* Section heads */
+      section {
+        margin-top: 5mm;
+      }
+
+      .sec-head {
+        display: flex;
+        align-items: center;
+        gap: 2.2mm;
+        font-family: Consolas, "Cascadia Mono", monospace;
+        font-size: 6.8pt;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #1b1e19;
+        margin-bottom: 2.3mm;
+      }
+
+      .sec-head .num {
+        color: #c9491d;
+      }
+
+      .sec-head h2 {
+        font: inherit;
+        font-weight: 700;
+        margin: 0;
+        white-space: nowrap;
+      }
+
+      .sec-head .line {
+        flex: 1;
+        height: 0.5pt;
+        background: #c9c2b3;
+      }
+
+      .sec-head .aside {
+        color: #8a8c80;
+        font-weight: 400;
+        letter-spacing: 0.12em;
+        white-space: nowrap;
+      }
+
+      /* Projects */
+      .projects {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 2.5mm;
+      }
+
+      .projects li {
+        break-inside: avoid;
+      }
+
+      .p-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 4mm;
+      }
+
+      .p-head h3 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 400;
+        font-size: 12.2pt;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+      }
+
+      .p-head h3 span {
+        font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+        font-size: 8.6pt;
+        letter-spacing: 0;
+        color: #56594f;
+        font-style: italic;
+      }
+
+      .p-meta {
+        font-family: Consolas, "Cascadia Mono", monospace;
+        font-size: 6.5pt;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #7c7e72;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .projects p {
+        margin: 0.9mm 0 0;
+        font-size: 8.6pt;
+        line-height: 1.46;
+        color: #3d4037;
+      }
+
+      .projects p strong {
+        font-weight: 600;
+        color: #24271f;
+      }
+
+      /* Bottom two-column band */
+      .bottom {
+        margin-top: 5mm;
+        padding-top: 4mm;
+        border-top: 0.6pt solid #cfc8b9;
+        display: grid;
+        grid-template-columns: 1.55fr 1fr;
+        gap: 9mm;
+        flex: 1;
+        min-height: 0;
+      }
+
+      .bottom section {
+        margin-top: 0;
+      }
+
+      .bottom .sec-head {
+        margin-bottom: 2.2mm;
+      }
+
+      .skills dl {
+        margin: 0;
+      }
+
+      .skills dl > div {
+        display: grid;
+        grid-template-columns: 26mm 1fr;
+        gap: 3mm;
+        margin-bottom: 2.35mm;
+      }
+
+      .skills dt {
+        font-family: Consolas, "Cascadia Mono", monospace;
+        font-size: 6.4pt;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #77796d;
+        padding-top: 0.55mm;
+        line-height: 1.5;
+      }
+
+      .skills dd {
+        margin: 0;
+        font-size: 8.6pt;
+        line-height: 1.5;
+        color: #34372f;
+      }
+
+      .side section + section {
+        margin-top: 4.2mm;
+      }
+
+      .edu {
+        margin-bottom: 2.6mm;
+      }
+
+      .edu:last-child {
+        margin-bottom: 0;
+      }
+
+      .edu-title {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 11pt;
+        line-height: 1.15;
+        letter-spacing: -0.005em;
+        color: #1b1e19;
+      }
+
+      .edu-org {
+        margin: 0.7mm 0 0;
+        font-size: 8.3pt;
+        color: #474a41;
+      }
+
+      .edu-note {
+        margin: 0.7mm 0 0;
+        font-size: 8pt;
+        line-height: 1.45;
+        color: #6a6c62;
+      }
+
+      .extra p {
+        margin: 0 0 1.25mm;
+        font-size: 8pt;
+        line-height: 1.5;
+        color: #3e4138;
+      }
+
+      .extra p strong {
+        display: inline-block;
+        font-family: Consolas, "Cascadia Mono", monospace;
+        font-weight: 400;
+        font-size: 6.3pt;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #77796d;
+        margin-right: 1.4mm;
+      }
+
+      /* Footer */
+      .page-foot {
+        margin-top: auto;
+        padding-top: 3mm;
+        display: flex;
+        justify-content: space-between;
+        gap: 4mm;
+        font-family: Consolas, "Cascadia Mono", monospace;
+        font-size: 6.3pt;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #8a8c80;
+        border-top: 0.5pt solid #cfc8b9;
+      }
+
+      .page-foot .accent {
+        color: #c9491d;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="top-label"><span class="dot"></span> Curriculum Vitae — 2026</div>
+        <div class="top-row">
+          <div>
+            <h1>Ronie James <em>T. Lim</em></h1>
+            <p class="role">Web Developer &amp; BS Information Technology Student</p>
+          </div>
+          <div class="contact">
+            <p>Taguig City, Metro Manila, PH</p>
+            <p><a href="mailto:lim374288@gmail.com">lim374288@gmail.com</a></p>
+            <p>Open to OJT, internships &amp; freelance</p>
+          </div>
+        </div>
+      </header>
+
+      <p class="summary">
+        Information Technology student at The Fisher Valley College who designs and builds
+        responsive websites and practical small systems with HTML, CSS, JavaScript, VB.NET and SQL
+        Server. Looking for OJT, internship and freelance opportunities to contribute to clear,
+        user-friendly digital products while deepening my craft.
+      </p>
+
+      <section>
+        <div class="sec-head">
+          <span class="num">01</span>
+          <h2>Selected Projects</h2>
+          <span class="line"></span>
+          <span class="aside">Web &amp; small systems · 2025 – 2026</span>
+        </div>
+        <ol class="projects">
+          <li>
+            <div class="p-head">
+              <h3>Brewmance <span>— Coffee shop storefront &amp; ordering flow</span></h3>
+              <span class="p-meta">HTML · CSS · JavaScript · localStorage · 2026</span>
+            </div>
+            <p>
+              Full café storefront across ten pages: a 23-item menu with search and category
+              filters, persistent cart, three voucher rules and a Cash, GCash or Card checkout
+              flow, with a site-wide dark theme and toast feedback.
+            </p>
+          </li>
+          <li>
+            <div class="p-head">
+              <h3>BrainPlay Hub <span>— Fifteen everyday tools, one shared workspace</span></h3>
+              <span class="p-meta">HTML · CSS · JavaScript · localStorage · 2025 – 2026</span>
+            </div>
+            <p>
+              Productivity hub bringing fifteen working tools — clock, calendar, calculator,
+              attendance monitor, grade calculator, voting and more — onto one shared runtime,
+              with local persistence and a documentation set for every app.
+            </p>
+          </li>
+          <li>
+            <div class="p-head">
+              <h3>Green Hell Field Journal <span>— An interactive survival companion</span></h3>
+              <span class="p-meta">HTML · CSS · JavaScript · localStorage · 2026</span>
+            </div>
+            <p>
+              Content-heavy editorial guide for the game Green Hell with its own notebook art
+              direction: 58 recipes, 10 camp blueprints, 10 ailments and 19 field plates, plus a
+              saved first-day checklist and material calculator.
+            </p>
+          </li>
+          <li>
+            <div class="p-head">
+              <h3>AttendEase <span>— Attendance monitoring for schools</span></h3>
+              <span class="p-meta">HTML · CSS · JavaScript · localStorage · 2026</span>
+            </div>
+            <p>
+              Client-side attendance workspace with five connected views: one-tap Present, Absent,
+              Late and Excused statuses, a live dashboard with weekly charts, roster management
+              and CSV record exports.
+            </p>
+          </li>
+          <li>
+            <div class="p-head">
+              <h3>TFVC LibCore <span>— Library management system design</span></h3>
+              <span class="p-meta">VB.NET · Windows Forms · SQL Server · In development</span>
+            </div>
+            <p>
+              In-development library system modelled around five modules — catalogue, members,
+              circulation, fines and reservations — with a relational SQL Server schema and
+              Windows Forms interface in Visual Studio.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <div class="bottom">
+        <section class="skills">
+          <div class="sec-head">
+            <span class="num">02</span>
+            <h2>Technical Skills</h2>
+            <span class="line"></span>
+            <span class="aside">Honest depth</span>
+          </div>
+          <dl>
+            <div>
+              <dt>Front-end</dt>
+              <dd>
+                HTML · CSS (Grid, Flexbox, custom properties, transitions) · JavaScript (DOM,
+                events, client-side state, localStorage) · mobile-first responsive layouts · UI
+                design &amp; prototyping
+              </dd>
+            </div>
+            <div>
+              <dt>Programming &amp; data</dt>
+              <dd>VB.NET · Windows Forms · SQL Server (SSMS: tables, keys, relations, queries) · basic MySQL</dd>
+            </div>
+            <div>
+              <dt>Tools &amp; practice</dt>
+              <dd>VS Code · Visual Studio · SQL Server Management Studio · Git &amp; GitHub · technical documentation</dd>
+            </div>
+            <div>
+              <dt>Strengths</dt>
+              <dd>
+                Creative thinking · Adaptability · Problem-solving · Team collaboration · Time
+                management · Attention to detail
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <aside class="side">
+          <section>
+            <div class="sec-head">
+              <span class="num">03</span>
+              <h2>Education</h2>
+              <span class="line"></span>
+            </div>
+            <div class="edu">
+              <p class="edu-title">BS Information Technology</p>
+              <p class="edu-org">The Fisher Valley College — Taguig City</p>
+              <p class="edu-note">Present · Programming, databases and systems analysis.</p>
+            </div>
+            <div class="edu">
+              <p class="edu-title">Senior High School — TVL, Home Economics</p>
+              <p class="edu-org">Monlimar Development Academy — Taguig City</p>
+              <p class="edu-note">Food and Beverage Services (NC II) units · General average 93.</p>
+            </div>
+          </section>
+
+          <section class="extra">
+            <div class="sec-head">
+              <span class="num">04</span>
+              <h2>Additional</h2>
+              <span class="line"></span>
+            </div>
+            <p><strong>Languages</strong> Filipino, English</p>
+            <p><strong>Learning</strong> Deeper JavaScript, SQL and database design</p>
+            <p><strong>Interests</strong> UI design, editorial layouts, systems thinking</p>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="page-foot">
+        <span>Ronie James T. Lim — Curriculum Vitae <span class="accent">/</span> 2026</span>
+        <span>Taguig City, Philippines <span class="accent">/</span> Open to OJT &amp; freelance</span>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "name": "ronie-lim-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Interactive resume and portfolio for Ronie James T. Lim — web developer & BSIT student.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && node scripts/make-standalone.mjs",
+    "preview": "vite preview",
+    "lint": "oxlint",
+    "cv": "node scripts/generate-cv.mjs",
+    "og": "node scripts/generate-og.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "clsx": "^2.1.1",
+    "lenis": "^1.3.32",
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.98.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5"
+  }
+}

@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Ronie James T. Lim — Open Graph cover</title>
+    <style>
+      @font-face {
+        font-family: "Instrument Serif";
+        font-style: normal;
+        font-weight: 400;
+        src: url("../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "Instrument Serif";
+        font-style: italic;
+        font-weight: 400;
+        src: url("../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "Geist";
+        font-style: normal;
+        font-weight: 100 900;
+        src: url("../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "Geist Mono";
+        font-style: normal;
+        font-weight: 100 900;
+        src: url("../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2")
+          format("woff2");
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #f2eee6;
+      }
+
+      body {
+        font-family: "Geist", "Segoe UI", sans-serif;
+        color: #151714;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .stage {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        padding: 32px 56px 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background-image:
+          linear-gradient(to right, rgba(21, 23, 20, 0.05) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(21, 23, 20, 0.05) 1px, transparent 1px);
+        background-size: 88px 88px;
+      }
+
+      .disc {
+        position: absolute;
+        top: 88px;
+        right: 54px;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: #d64a20;
+      }
+
+      .ring {
+        position: absolute;
+        top: 62px;
+        right: 28px;
+        width: 352px;
+        height: 352px;
+        border-radius: 50%;
+        border: 1px solid rgba(21, 23, 20, 0.1);
+      }
+
+      .glow {
+        position: absolute;
+        top: 300px;
+        left: -160px;
+        width: 460px;
+        height: 460px;
+        border-radius: 50%;
+        background: rgba(214, 74, 32, 0.06);
+        filter: blur(70px);
+      }
+
+      .topbar {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 44px;
+        flex-shrink: 0;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .mark {
+        position: relative;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: #151714;
+        color: #f2eee6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Instrument Serif", Georgia, serif;
+        font-size: 21px;
+        letter-spacing: -0.05em;
+        padding-top: 1px;
+      }
+
+      .mark::after {
+        content: "";
+        position: absolute;
+        top: -3px;
+        right: -3px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #d64a20;
+        box-shadow: 0 0 0 2.5px #f2eee6;
+      }
+
+      .brand-name {
+        font-size: 15.5px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        line-height: 1.15;
+      }
+
+      .brand-role {
+        font-family: "Geist Mono", monospace;
+        font-size: 8.5px;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+        color: #85887e;
+        margin-top: 3px;
+      }
+
+      .topbar-meta {
+        font-family: "Geist Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #6c6f66;
+      }
+
+      .content {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        padding: 4px 0 10px;
+      }
+
+      .copy {
+        width: 648px;
+        flex-shrink: 0;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 16px 7px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(21, 23, 20, 0.16);
+        background: rgba(250, 247, 241, 0.72);
+        font-size: 12.5px;
+        font-weight: 500;
+        color: rgba(21, 23, 20, 0.82);
+      }
+
+      .pill-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #3f8f5f;
+      }
+
+      h1 {
+        margin: 20px 0 0;
+        font-family: "Instrument Serif", Georgia, serif;
+        font-weight: 400;
+        font-size: 128px;
+        line-height: 0.86;
+        letter-spacing: -0.035em;
+        color: #151714;
+      }
+
+      h1 em {
+        font-style: italic;
+        color: #d64a20;
+      }
+
+      .lede {
+        margin: 22px 0 0;
+        max-width: 545px;
+        font-size: 18px;
+        line-height: 1.58;
+        color: #565a51;
+      }
+
+      .lede strong {
+        color: #151714;
+        font-weight: 500;
+      }
+
+      .portrait-zone {
+        position: relative;
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding-top: 10px;
+      }
+
+      .offset {
+        position: absolute;
+        width: 326px;
+        height: 384px;
+        background: #151714;
+        transform: translate(24px, 4px) rotate(2deg);
+      }
+
+      .print {
+        position: relative;
+        width: 326px;
+        background: #ffffff;
+        padding: 11px 11px 9px;
+        transform: rotate(2deg);
+        box-shadow: 0 26px 50px -28px rgba(21, 23, 20, 0.55);
+      }
+
+      .print img {
+        display: block;
+        width: 100%;
+        height: 332px;
+        object-fit: cover;
+        object-position: 50% 22%;
+      }
+
+      .print figcaption {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 9px 2px 1px;
+        font-family: "Geist Mono", monospace;
+        font-size: 8.5px;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+        color: #85887e;
+      }
+
+      .print figcaption b {
+        color: #151714;
+        font-weight: 500;
+      }
+
+      .stamp {
+        position: absolute;
+        top: 22px;
+        left: 6px;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 12px;
+        background: #f2eee6;
+        border: 1px solid #151714;
+        box-shadow: 3px 3px 0 0 #151714;
+        transform: rotate(-6deg);
+        font-family: "Geist Mono", monospace;
+        font-size: 9.5px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #151714;
+        white-space: nowrap;
+      }
+
+      .stamp i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #3f8f5f;
+      }
+
+      .meta {
+        position: relative;
+        z-index: 2;
+        flex-shrink: 0;
+        display: grid;
+        grid-template-columns: 1fr 1.25fr 1fr;
+        border-top: 1px solid rgba(21, 23, 20, 0.16);
+        margin-bottom: 0;
+      }
+
+      .meta > div {
+        padding: 13px 22px 18px;
+        border-left: 1px solid rgba(21, 23, 20, 0.12);
+      }
+
+      .meta > div:first-child {
+        padding-left: 0;
+        border-left: 0;
+      }
+
+      .meta dt {
+        font-family: "Geist Mono", monospace;
+        font-size: 8.5px;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+        color: #85887e;
+      }
+
+      .meta dd {
+        margin: 5px 0 0;
+        font-size: 14.5px;
+        font-weight: 500;
+        letter-spacing: -0.008em;
+        color: #151714;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="glow"></div>
+      <div class="ring"></div>
+      <div class="disc"></div>
+
+      <div class="topbar">
+        <div class="brand">
+          <div class="mark">RL</div>
+          <div>
+            <div class="brand-name">Ronie Lim</div>
+            <div class="brand-role">Web developer &amp; BSIT student</div>
+          </div>
+        </div>
+        <div class="topbar-meta">Portfolio — Vol. 01 · Taguig, PH</div>
+      </div>
+
+      <div class="content">
+        <div class="copy">
+          <div class="pill"><span class="pill-dot"></span>Open to OJT, internships &amp; freelance web work</div>
+          <h1>Ronie James<br /><em>T. Lim</em></h1>
+          <p class="lede">
+            <strong>Web developer &amp; BSIT student</strong> building responsive websites and
+            practical small systems — from a café storefront with a working cart to a 15-tool
+            productivity hub.
+          </p>
+        </div>
+
+        <div class="portrait-zone">
+          <div class="offset"></div>
+          <figure class="print" style="margin: 0">
+            <div class="stamp"><i></i>Open to work</div>
+            <img src="../public/images/portrait.webp" alt="Portrait of Ronie James T. Lim" />
+            <figcaption>
+              <span>Fig. 01 — Ronie Lim</span>
+              <b>2026</b>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <dl class="meta">
+        <div>
+          <dt>Based in</dt>
+          <dd>Taguig City, Philippines</dd>
+        </div>
+        <div>
+          <dt>Studying</dt>
+          <dd>BSIT, The Fisher Valley College</dd>
+        </div>
+        <div>
+          <dt>Focus</dt>
+          <dd>Front-ends &amp; small systems</dd>
+        </div>
+      </dl>
+    </div>
+  </body>
+</html>
