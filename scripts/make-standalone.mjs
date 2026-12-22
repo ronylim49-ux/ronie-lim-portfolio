@@ -45,12 +45,6 @@ rmSync(jsPath, { force: true });
 // Remove modulepreload hints (there are no external JS chunks to preload).
 html = html.replace(/\s*<link rel="modulepreload"[^>]*>/g, "");
 
-// Keep the above-the-fold portrait preload in the standalone build only.
-html = html.replace(
-  '<link rel="icon" type="image/svg+xml" href="./favicon.svg" />',
-  '<link rel="icon" type="image/svg+xml" href="./favicon.svg" />\n    <link rel="preload" as="image" href="./images/portrait.webp" fetchpriority="high" />',
-);
-
 writeFileSync(htmlPath, html, "utf8");
 rmSync(sourcePath, { force: true });
 console.log(
